@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chúc mừng 20/10</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffeef5;
+      --accent:#E94E77;
+      --gift:#FFB6C1;
+      --paper:#fffef6;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;display:flex;align-items:center;justify-content:center;
+      background: var(--bg);
+      overflow:hidden;
+      font-family: 'Dancing Script', cursive;
+    }
+    .scene{
+      width:90%;
+      max-width:800px;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      margin-top:-80px;
+    }
+    .main-title{
+      position:absolute;
+      top:30px;
+      text-align:center;
+      font-size:32px;
+      font-weight:700;
+      color:#ffa6c9;
+      text-shadow:0 2px 4px rgba(0,0,0,0.1);
+      z-index:10;
+    }
+    /* Hộp quà */
+    .gift{
+      width:280px;
+      height:220px;
+      position:relative;
+      cursor:pointer;
+      user-select:none;
+      transition:transform .25s ease;
+      z-index:5;
+      margin-top:150px;
+      pointer-events:auto;
+    }
+    .gift:hover{transform:scale(1.03)}
+    .box{
+      width:100%;height:100%;
+      background:var(--gift);
+      border-radius:14px;
+      box-shadow:var(--card-shadow);
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      padding-top:40px;
+    }
+    .ribbon{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:28px;
+      width:20px;
+      height:120%;
+      background:var(--accent);
+      border-radius:4px;
+      box-shadow:0 6px 14px rgba(0,0,0,0.12)
+    }
+    .ribbon.cross{
+      width:120%;
+      height:20px;
+      top:50%;
+      left:0;
+      transform:none;
+      border-radius:6px
+    }
+    .lid{
+      position:absolute;
+      top:-36px;
+      left:0;
+      right:0;
+      margin:auto;
+      width:100%;
+      height:70px;
+      background:linear-gradient(180deg,#ffedf3,#ffd9e6);
+      border-radius:14px 14px 8px 8px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.15);
+      transform-origin:center bottom;
+      transition:transform .6s cubic-bezier(.2,.9,.2,1);
+      z-index:6;
+    }
+    .gift.open .lid{transform:rotateX(70deg) translateY(-18px);}
+    .bow{
+      position:absolute;
+      top:-24px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:8px;
+      z-index:7;
+    }
+    .bow span{
+      width:40px;
+      height:40px;
+      background:var(--accent);
+      border-radius:50% 20% 50% 20%;
+      transform:rotate(-25deg);
+      box-shadow:0 6px 12px rgba(0,0,0,0.12)
+    }
+    .bow span:last-child{
+      transform:rotate(25deg);
+      border-radius:20% 50% 20% 50%
+    }
+    /* Lá thư */
+    .letter-wrap {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 95%;
+      height: 400px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .letter {
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+      border: 2px dashed #ffb6c1;
+      transform-origin: center top;
+      transition: transform .8s cubic-bezier(.2,.9,.2,1), opacity .3s;
+      opacity: 0;
+      transform: translateY(20px) scale(.95);
+      padding: 20px 15px;
+      position: relative;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index:4;
+    }
+    .gift.open .letter{opacity:1;transform:translateY(-50px) rotate(-2deg) scale(1)}
+    .stamp{
+      position:absolute;
+      right:12px;
+      top:12px;
+      font-weight:700;
+      color:var(--accent);
+      opacity:.9
+    }
+    .letter .inner{
+      border-radius: 4px;
+      padding: 10px 12px;
+      background: transparent;
+      font-size: 20px;
+      color: #d63384;
+      font-family: 'Dancing Script', cursive;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.9;
+      white-space: pre-line;
+    }
+    .greeting{
+      margin-top:18px;
+      opacity:0;
+      transform:translateY(8px);
+      transition:all .35s ease;
+      max-width:700px;
+      text-align:center;
+      color:#6b1532;
+      font-size:20px;
+      font-weight:700;
+      font-family: 'Dancing Script', cursive;
+    }
+    .greeting.visible{opacity:1;transform:translateY(0)}
+    [contenteditable]{outline:none;border-radius:6px}
+    .editable{
+      padding:6px 10px;
+      border:1px dashed rgba(107,21,50,.08);
+      background:rgba(255,255,255,0.4);
+      cursor:text;
+      min-width:180px;
+      display:inline-block;
+      font-family: 'Dancing Script', cursive;
+    }
+    /* Trái tim bay */
+    .heart{
+      position:absolute;
+      font-size:20px;
+      color:var(--accent);
+      animation: floatUp 4s ease-out forwards;
+      opacity:0.8;
+      z-index:1;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-300px) scale(0.6); opacity: 0; }
+    }
+    .hint{position:absolute;bottom:12px;font-size:14px;color:#7a2a4a;opacity:.9}
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="main-title">Chúc Huyền Ngày 20/10 Vui Vẻ Nhé!!</div>
+
+    <div class="gift" id="gift" role="button" aria-pressed="false" tabindex="0" title="Bấm để mở hộp quà">
+      <div class="lid"></div>
+      <div class="bow"><span></span><span></span></div>
+      <div class="ribbon"></div>
+      <div class="ribbon cross"></div>
+      <div class="box">
+        <div class="letter-wrap">
+          <div class="letter" id="letter">
+            <div class="stamp">Gửi Huyền</div>
+            <div class="inner">
+Chúc Huyền một ngày 20/10 thật ý nghĩa 😘
+Ngày đặc biệt này là để dành cho những người con gái tuyệt vời… và với Nguyên, Huyền chính là người đặc biệt nhất.
+Chúc Huyền luôn xinh đẹp, hạnh phúc, gặp thật nhiều may mắn và luôn mỉm cười thật tươi nhé.
+Cảm ơn Huyền đã xuất hiện và làm cuộc sống của Nguyên trở nên ấm áp hơn.❤️
+Yêu Huyền rất nhiều 💝
+
+💕 Gửi thêm lời chúc đến gia đình Huyền:
+Chúc gia đình Huyền luôn mạnh khỏe, hạnh phúc và bình an. Mong mọi điều tốt đẹp, may mắn sẽ luôn ngập tràn trong ngôi nhà của Huyền. Có một gia đình hạnh phúc bên cạnh, Huyền chắc chắn sẽ càng rạng rỡ và xinh đẹp hơn mỗi ngày 💒
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="greeting" id="greeting" aria-live="polite">
+      <span class="editable" id="greetingText" contenteditable="true"></span>
+    </div>
+
+    <div class="hint">Nhấn vào hộp quà nhaaaa 🎁</div>
+  </div>
+
+  <script>
+    const gift = document.getElementById('gift');
+    const letter = document.getElementById('letter');
+    const greeting = document.getElementById('greeting');
+    const greetingText = document.getElementById('greetingText');
+
+    function toggleGift(open) {
+      if (open) {
+        gift.classList.add('open');
+      } else {
+        gift.classList.remove('open');
+        greeting.classList.remove('visible');
+      }
+    }
+
+    function handleGiftOpen() {
+      const isOpen = gift.classList.contains('open');
+      toggleGift(!isOpen);
+      if (!isOpen) {
+        for (let i = 0; i < 30; i++) {
+          createHeart(window.innerWidth / 2, window.innerHeight / 2 + 100);
+        }
+      }
+    }
+
+    gift.addEventListener('click', handleGiftOpen);
+    gift.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      handleGiftOpen();
+    });
+
+    letter.addEventListener('click', () => {
+      if (!gift.classList.contains('open')) return;
+      greeting.classList.add('visible');
+      setTimeout(() => {
+        greetingText.focus();
+        document.execCommand('selectAll', false, null);
+        document.getSelection().collapseToEnd();
+      }, 200);
+    });
+    letter.addEventListener('touchstart', () => {
+      if (!gift.classList.contains('open')) return;
+      greeting.classList.add('visible');
+    });
+
+    function createHeart(x, y) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      const size = Math.random() * 20 + 20;
+      heart.style.fontSize = size + 'px';
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 4000);
+    }
+
+    document.body.addEventListener('click', (e) => {
+      if (!gift.contains(e.target)) {
+        createHeart(e.clientX, e.clientY);
+      }
+    });
+
+    document.body.addEventListener('touchstart', (e) => {
+      if (!gift.contains(e.target)) {
+        const touch = e.touches[0];
+        createHeart(touch.clientX, touch.clientY);
+      }
+    });
+  </script>
+</body>
+</html>
